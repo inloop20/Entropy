@@ -1,0 +1,67 @@
+/* Sierpinski - Lime */
+.demo[data-demo="sierpinski"] {
+    --accent: var(--lime);
+    --glow: rgba(57, 255, 20, 0.3);
+}
+
+/* Terrain - Orange */
+.demo[data-demo="terrain"] {
+    --accent: var(--orange);
+    --glow: rgba(255, 107, 53, 0.3);
+}
+
+/* Boids - Cyan */
+.demo[data-demo="boids"] {
+    --accent: var(--cyan);
+    --glow: rgba(0, 245, 255, 0.3);
+}
+
+/* Phyllotaxis - Gold */
+.demo[data-demo="phyllotaxis"] {
+    --accent: var(--gold);
+    --glow: rgba(255, 215, 0, 0.3);
+}
+
+/* Curl - Purple */
+.demo[data-demo="curl"] {
+    --accent: var(--purple);
+    --glow: rgba(189, 0, 255, 0.3);
+}
+
+/* Quantum - Blue */
+.demo[data-demo="quantum"] {
+    --accent: var(--blue);
+    --glow: rgba(0, 136, 255, 0.3);
+}
+
+/* Demo-specific canvas tweaks */
+.demo[data-demo="terrain"] canvas {
+    cursor: grab;
+}
+
+.demo[data-demo="terrain"] canvas:active {
+    cursor: grabbing;
+}
+
+.demo[data-demo="boids"] canvas {
+    cursor: none;
+}
+
+/* Loading state */
+.demo.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

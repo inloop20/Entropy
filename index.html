@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mathematical Canvas Art v3.7</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Entropy</h1>
+            <p class="subtitle">Advanced Mathematical Visualizations</p>
+            <button class="global-pause" onclick="toggleGlobalPause()" id="global-pause-btn">
+    ⏸️ Global Pause
+</button>
+        </header>
+
+        <div class="grid">
+         
+            <div class="demo" data-demo="sierpinski" style="--accent: #39ff14; --glow: rgba(57,255,20,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">🔺</div>
+                        <h2>Chaos Game</h2>
+                    </div>
+                    <span class="stats" id="stats-sierp">Points: 0</span>
+                    <div class="perf-monitor" id="perf-sierp">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                
+                <div class="equation">
+                    Pₙ₊₁ = (Pₙ + Vᵣ) · r<br>
+                    Vᵣ ∈ {Vertices} • IFS fractal generation
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-sierp"></canvas>
+                </div>
+              
+            </div>
+
+            <!-- Terrain -->
+            <div class="demo" data-demo="terrain" style="--accent: #ff6b35; --glow: rgba(255,107,53,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">🏔️</div>
+                        <h2>Procedural Terrain</h2>
+                    </div>
+                    <span class="stats" id="stats-terrain">Seed: 0</span>
+                    <div class="perf-monitor" id="perf-terrain">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                <div class="equation">
+                    h(x,z) = Σ(1/2ⁿ)·noise(2ⁿ·x, 2ⁿ·z)<br>
+                    Fractal Brownian Motion
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-terrain"></canvas>
+                </div>
+              
+            </div>
+
+            <!-- Boids -->
+            <div class="demo" data-demo="boids" style="--accent: #00f5ff; --glow: rgba(0,245,255,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">🐦</div>
+                        <h2>Boids Flocking</h2>
+                    </div>
+                    <span class="stats" id="stats-boids">Agents: 200</span>
+                    <div class="perf-monitor" id="perf-boids">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                <div class="equation">
+                    v₁ = c₁·(Σpⱼ/n - pᵢ) cohesion<br>
+                    v₂ = c₂·(Σvⱼ/n - vᵢ) alignment<br>
+                    v₃ = c₃·Σ(pᵢ-pⱼ)/|pᵢ-pⱼ| separation
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-boids"></canvas>
+                </div>
+              
+            </div>
+
+            <!-- Phyllotaxis -->
+            <div class="demo" data-demo="phyllotaxis" style="--accent: #ffd700; --glow: rgba(255,215,0,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">🌻</div>
+                        <h2>Phyllotaxis</h2>
+                    </div>
+                    <span class="stats" id="stats-phyllo">θ = 137.508°</span>
+                    <div class="perf-monitor" id="perf-phyllo">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                <div class="equation">
+                    θ = n · 137.508°<br>
+                    r = c√n • Golden angle optimal packing
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-phyllo"></canvas>
+                </div>
+              
+            </div>
+
+            
+            <div class="demo" data-demo="curl" style="--accent: #bd00ff; --glow: rgba(189,0,255,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">🌊</div>
+                        <h2>Curl Noise Field</h2>
+                    </div>
+                    <span class="stats" id="stats-curl">Particles: 1000</span>
+                    <div class="perf-monitor" id="perf-curl">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                <div class="equation">
+                    v = ∇ × Ψ(x,y,t)<br>
+                    Divergence-free velocity field
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-curl"></canvas>
+                </div>
+              
+            </div>
+
+         
+            <div class="demo" data-demo="quantum" style="--accent: #0088ff; --glow: rgba(0,136,255,0.3);">
+                <div class="demo-header">
+                    <div class="demo-title">
+                        <div class="demo-icon">⚛️</div>
+                        <h2>Quantum Mechanics</h2>
+                    </div>
+                    <span class="stats" id="stats-quantum">Mode: Double slit</span>
+                    <div class="perf-monitor" id="perf-quantum">
+    <span class="fps">60 FPS</span>
+    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+</div>
+                </div>
+                <div class="equation">
+                    iℏ∂Ψ/∂t = ĤΨ<br>
+                    |Ψ|² probability density
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-quantum"></canvas>
+                </div>
+               
+            </div>
+
+                   
+        <div class="demo" data-demo="pendulum" style="--accent: #ff3366; --glow: rgba(255,51,102,0.3);">
+            <div class="demo-header">
+                <div class="demo-title">
+                    <div class="demo-icon">🔥</div>
+                    <h2>Double Pendulum</h2>
+                </div>
+                <div class="perf-monitor" id="perf-pendulum">
+                    <span class="fps">60 FPS</span>
+                    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+                </div>
+            </div>
+            <div class="equation">
+                θ₁'' = (-g(2m₁+m₂)sinθ₁ - m₂gsin(θ₁-2θ₂) - 2sin(θ₁-θ₂)m₂(θ₂'²L₂+θ₁'²L₁cos(θ₁-θ₂))) / (L₁(2m₁+m₂-m₂cos(2θ₁-2θ₂)))<br>
+                <span style="color: #888; font-size: 0.8em;">Chaotic dynamics • Click to perturb</span>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="canvas-pendulum"></canvas>
+            </div>
+          
+        </div>
+
+    
+        <div class="demo" data-demo="voronoi" style="--accent: #ff6b35; --glow: rgba(255,107,53,0.3);">
+            <div class="demo-header">
+                <div class="demo-title">
+                    <div class="demo-icon">🎯</div>
+                    <h2>Voronoi Diagram</h2>
+                </div>
+                <div class="perf-monitor" id="perf-voronoi">
+                    <span class="fps">60 FPS</span>
+                    <div class="cpu-bar"><div class="cpu-fill"></div></div>
+                </div>
+            </div>
+            <div class="equation">
+                V(pᵢ) = {x | d(x,pᵢ) ≤ d(x,pⱼ) ∀j}<br>
+                <span style="color: #888; font-size: 0.8em;">Nearest neighbor regions • Click to add points</span>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="canvas-voronoi"></canvas>
+            </div>
+     
+        </div>
+        
+    </div>
+
+    <!-- Core -->
+    <script src="js/utils.js"></script>
+    <script src="js/noise.js"></script>
+    <script src="js/animation.js"></script>
+    
+    <!-- Demos -->
+    <script src="js/demos/sierpinski.js"></script>
+    <script src="js/demos/terrain.js"></script>
+    <script src="js/demos/boids.js"></script>
+    <script src="js/demos/phyllotaxis.js"></script>
+    <script src="js/demos/curl.js"></script>
+    <script src="js/demos/quantum.js"></script>
+        <script src="js/demos/voronoi.js"></script>
+    <script src="js/demos/pendulum.js"></script>
+<script src="js/performance.js"></script>
+    
+    <!-- Main -->
+    <script src="js/main.js"></script>
+</body>
+</html>
